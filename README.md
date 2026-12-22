@@ -1,9 +1,17 @@
 
 # Melkamu Teshome
 
-**Data Engineer | Cloud Data Platforms | Distributed Systems | Analytics Engineering| Industrial & Systems Engineer**
+**Data Engineer | Cloud Data Platforms | Distributed Systems | Analytics Engineering | Industrial & Systems Engineer**
 
-AWS • Snowflake • Databricks • Python • SQL • PySpark • Kafka • dbt
+![AWS](https://img.shields.io/badge/AWS-Cloud-FF9900)
+![Snowflake](https://img.shields.io/badge/Snowflake-Data_Warehouse-29B5E8)
+![Databricks](https://img.shields.io/badge/Databricks-Lakehouse-FF3621)
+![Python](https://img.shields.io/badge/Python-Programming-3776AB)
+
+![SQL](https://img.shields.io/badge/SQL-Data_Modeling-0078D4)
+![PySpark](https://img.shields.io/badge/PySpark-Processing-E25A1C)
+![Kafka](https://img.shields.io/badge/Kafka-Streaming-231F20)
+![dbt](https://img.shields.io/badge/dbt-Transformation-FF694B)
 
 
 ## Featured Data Engineering Projects
