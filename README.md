@@ -313,13 +313,6 @@ Architectural decisions across these projects reflect business requirements, dat
 | **Observability** | Execution logging, monitoring, and ingestion validation | Wistia |
 
 ---
-## Engineering & Industry Focus
-
-Data engineering is the primary focus of this portfolio, encompassing the architecture, development, deployment, and maintenance of cloud-based data platforms, distributed data pipelines, and enterprise analytics solutions.
-
-Engineering priorities include scalable infrastructure, reliable data processing, automated workflows, data quality, observability, and cost-efficient system design.
-
-Integration with data science, artificial intelligence, and industrial systems engineering extends these platforms into predictive analytics, intelligent automation, and operational optimization.
 
 ### Core Engineering Areas
 
