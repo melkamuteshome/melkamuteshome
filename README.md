@@ -29,17 +29,17 @@ The projects integrate software engineering, distributed computing, data modelin
 
 | Project | Architecture & Engineering | Scale & Validation |
 |---|---|---|
-| [Healthcare Metrics](https://github.com/melkamuteshome/healthcare-metrics-data-pipeline) | AWS Data Warehouse, Distributed ETL, Dimensional Modeling | 1.3M+ records, 14,564 facilities, 58/58 validation checks passed |
-| [Wistia Video Analytics](https://github.com/melkamuteshome/wistia-video-analytics) | Serverless Architecture, Incremental API Ingestion, CI/CD | 8 consecutive production days, 40/40 dataset checks passed, 35 automated tests |
-| [Wikimedia Real-Time Streaming](https://github.com/melkamuteshome/wikimedia-realtime-data-pipeline) | Apache Kafka, Spark Structured Streaming, Databricks, Delta Lake | 4,610 Silver-layer events, three-tier Medallion Architecture |
-| [Walmart Retail](https://github.com/melkamuteshome/walmart-retail-data-engineering-pipeline) | Snowflake, dbt, Dimensional Modeling, SCD Type 1 & 2 | 421,570 sales records, historical change tracking |
-| [Restaurant Business Insights](https://github.com/melkamuteshome/Restaurant-Business-insights-data-pipeline) | AWS Glue, PySpark, SQL Server, Athena | 131K+ orders, 10.8M+ snapshot records, 8 analytical datasets |
+| [Healthcare Staffing Analytics Platform](https://github.com/melkamuteshome/healthcare-metrics-data-pipeline) | AWS Data Warehouse, Distributed ETL, Dimensional Modeling | 1.3M+ records, 14,564 facilities, 58/58 validation checks passed |
+| [Wistia Video Analytics Pipeline](https://github.com/melkamuteshome/wistia-video-analytics) | Serverless Architecture, Incremental API Ingestion, CI/CD | 8 consecutive production days, 40/40 dataset checks passed, 35 automated tests |
+| [Wikimedia Real-Time Streaming Pipeline](https://github.com/melkamuteshome/wikimedia-realtime-data-pipeline) | Apache Kafka, Spark Structured Streaming, Databricks, Delta Lake | 4,610 Silver-layer events, three-tier Medallion Architecture |
+| [Walmart Retail Data Warehouse](https://github.com/melkamuteshome/walmart-retail-data-engineering-pipeline) | Snowflake, dbt, Dimensional Modeling, SCD Type 1 & 2 | 421,570 sales records, historical change tracking |
+| [Restaurant Business Intelligence Platform](https://github.com/melkamuteshome/Restaurant-Business-insights-data-pipeline) | AWS Glue, PySpark, SQL Server, Athena | 131K+ orders, 10.8M+ snapshot records, 8 analytical datasets |
 
 ---
 
 ## Project Portfolio
 
-### 1. Healthcare Metrics Data Pipeline
+### 1. Healthcare Staffing Analytics — End-to-End AWS Data Engineering Pipeline
 
 **Business Challenge**
 
@@ -80,7 +80,7 @@ Validated analytical snapshots support dashboard deployment without requiring co
 [GitHub Repository](https://github.com/melkamuteshome/healthcare-metrics-data-pipeline) | [Live Dashboard](https://healthcare-staffing-analytics.streamlit.app/)
 
 ---
-### 2. Wistia Video Analytics Data Pipeline
+### 2. Wistia Video Analytics — Serverless Data Engineering Pipeline
 
 **Business Challenge**
 
@@ -130,7 +130,7 @@ AWS Glue and PySpark transform raw datasets into dimensional models stored in Ap
 
 ---
 
-### 3. Wikimedia Real-Time Data Pipeline
+### 3. Wikimedia — Real-Time Streaming and Lakehouse Architecture
 
 **Business Challenge**
 
@@ -175,8 +175,7 @@ The Medallion Architecture organizes data into three processing layers.
 [GitHub Repository](https://github.com/melkamuteshome/wikimedia-realtime-data-pipeline)
 
 ---
-
-### 4. Walmart Retail Data Engineering Pipeline
+### 4. Walmart Retail — Cloud Data Warehousing and Analytics Engineering
 
 **Business Challenge**
 
@@ -223,7 +222,7 @@ Two historical data management strategies address different reporting requiremen
 
 ---
 
-### 5. Restaurant Business Insights Data Pipeline
+### 5. Restaurant Business Intelligence — AWS Data Engineering and Analytics Platform
 
 **Business Challenge**
 
