@@ -1,164 +1,329 @@
 
+# Melkamu Teshome
+
+**Data Engineer | Cloud Data Platforms | Distributed Systems | Analytics Engineering| Industrial & Systems Engineer**
+
+AWS • Snowflake • Databricks • Python • SQL • PySpark • Kafka • dbt
+
+
 ## Featured Data Engineering Projects
 
-My portfolio demonstrates the design and implementation of end-to-end data engineering solutions that address real-world business challenges across healthcare, retail, hospitality, real-time streaming, and digital marketing.
+End-to-end data engineering solutions addressing business and operational challenges across healthcare, retail, hospitality, digital marketing, and real-time event analytics.
 
-These projects showcase my expertise in cloud data engineering, distributed data processing, data warehousing, real-time streaming, dimensional modeling, data quality, automation, and business intelligence.
+The portfolio spans the architecture, design, development, deployment, and validation of cloud-based data platforms using **AWS, Snowflake, Databricks, Apache Kafka, and Apache Spark**, incorporating batch processing, real-time streaming, API integration, data warehousing, and lakehouse architectures.
+
+Business requirements, data characteristics, processing patterns, and analytical objectives guide architectural decisions, with particular emphasis on scalability, reliability, maintainability, cost efficiency, and data integrity.
+
+The projects integrate software engineering, distributed computing, data modeling, and systems engineering principles to deliver reliable data pipelines, automated workflows, and analytical solutions that support operational and strategic decision-making.
+
+---
+## Portfolio Highlights
+
+| Project | Architecture & Engineering | Scale & Validation |
+|---|---|---|
+| [Healthcare Metrics](https://github.com/melkamuteshome/healthcare-metrics-data-pipeline) | AWS Data Warehouse, Distributed ETL, Dimensional Modeling | 1.3M+ records, 14,564 facilities, 58/58 validation checks passed |
+| [Wistia Video Analytics](https://github.com/melkamuteshome/wistia-video-analytics) | Serverless Architecture, Incremental API Ingestion, CI/CD | 8 consecutive production days, 40/40 dataset checks passed, 35 automated tests |
+| [Wikimedia Real-Time Streaming](https://github.com/melkamuteshome/wikimedia-realtime-data-pipeline) | Apache Kafka, Spark Structured Streaming, Databricks, Delta Lake | 4,610 Silver-layer events, three-tier Medallion Architecture |
+| [Walmart Retail](https://github.com/melkamuteshome/walmart-retail-data-engineering-pipeline) | Snowflake, dbt, Dimensional Modeling, SCD Type 1 & 2 | 421,570 sales records, historical change tracking |
+| [Restaurant Business Insights](https://github.com/melkamuteshome/Restaurant-Business-insights-data-pipeline) | AWS Glue, PySpark, SQL Server, Athena | 131K+ orders, 10.8M+ snapshot records, 8 analytical datasets |
+
+---
+
+## Project Portfolio
 
 ### 1. Healthcare Metrics Data Pipeline
 
-**Business Problem**
+**Business Challenge**
 
-Healthcare organizations need reliable insights into staffing adequacy, workforce composition, facility occupancy, and operational performance. Fragmented and complex healthcare datasets make consistent reporting and workforce planning challenging.
+Healthcare workforce planning requires consistent visibility into staffing levels, workforce composition, facility occupancy, and capacity utilization. Fragmented staffing and facility datasets complicate performance comparisons and resource allocation decisions.
 
-**Engineering Solution**
+**Architecture & Design**
 
-Designed and implemented an end-to-end AWS data engineering platform that transforms large-scale healthcare staffing records into reliable analytical datasets and interactive business intelligence dashboards.
+An AWS-based data platform integrates distributed ETL processing, dimensional data warehousing, and interactive business intelligence.
 
-**Key Achievements and Business Value**
+A Medallion Architecture separates raw, validated, and business-ready datasets into Bronze, Silver, and Gold layers. AWS Glue and PySpark handle distributed transformations, while Amazon Redshift supports dimensional modeling and analytical queries.
 
-- Processed over 1.3 million facility-day records across 14,564 healthcare facilities.
-- Implemented Bronze, Silver, and Gold data layers to improve data organization and analytical accessibility.
-- Developed dimensional data models supporting workforce and facility performance analysis.
-- Successfully completed 58 data quality validation checks.
-- Enabled analysis of staffing levels, workforce composition, occupancy, and capacity utilization.
-- Developed seven interactive dashboard pages supporting operational decision-making.
-- Implemented automated CI validation using GitHub Actions.
+Validated analytical snapshots support dashboard deployment without requiring continuous warehouse compute resources.
 
-**Technologies:** Python, PySpark, AWS Lambda, Amazon S3, AWS Glue, Amazon Redshift, SQL, Streamlit, GitHub Actions.
+**Data Flow**
+
+`Source Data → Amazon S3 → AWS Glue / PySpark → Amazon Redshift → Analytical Views → Streamlit`
+
+**Implementation & Validation**
+
+- Processed over **1.3 million facility-day records** across **14,564 healthcare facilities**.
+- Designed dimensional models supporting facility, workforce, and time-based analysis.
+- Implemented data profiling, business rule validation, and KPI reconciliation.
+- Passed **58/58 data quality and validation checks**.
+- Automated continuous integration checks using GitHub Actions.
+- Developed **seven interactive dashboard pages** covering operational performance and data quality.
+
+**Business Value**
+
+- Supports workforce planning and staffing adequacy assessment.
+- Enables facility-level and state-level performance comparisons.
+- Identifies capacity utilization patterns and potential operational constraints.
+- Provides visibility into workforce composition and staffing trends.
+
+**Technology Stack**
+
+`Python` `SQL` `PySpark` `AWS Lambda` `Amazon S3` `AWS Glue` `Amazon Redshift` `Streamlit` `GitHub Actions`
 
 [GitHub Repository](https://github.com/melkamuteshome/healthcare-metrics-data-pipeline) | [Live Dashboard](https://healthcare-staffing-analytics.streamlit.app/)
 
 ---
+### 2. Wistia Video Analytics Data Pipeline
 
-### 2. Walmart Retail Data Engineering Pipeline
+**Business Challenge**
 
-**Business Problem**
+Video engagement data distributed across multiple REST API endpoints makes it difficult to maintain consistent reporting, evaluate content performance, and understand audience behavior. Manual extraction introduces delays, repeated processing, and potential data inconsistencies.
 
-Retail organizations generate large volumes of sales data across stores, departments, and reporting periods. Without centralized data management, businesses struggle to identify sales trends, compare store performance, and maintain accurate historical records.
+**Architecture & Design**
 
-**Engineering Solution**
+A serverless AWS data platform automates the ingestion, transformation, validation, and analysis of video engagement data from Wistia REST APIs.
 
-Developed a cloud-based retail data warehouse using Snowflake and dbt to transform raw sales data into structured, reliable, and business-ready analytical models.
+Amazon EventBridge schedules AWS Lambda extraction workflows, while persistent watermarks and overlapping extraction windows accommodate incremental processing and delayed source updates. Downstream deduplication prevents repeated records from affecting analytical results.
 
-**Key Achievements and Business Value**
+AWS Glue and PySpark transform raw datasets into dimensional models stored in Apache Parquet. Amazon Athena provides the SQL analytics layer, supporting interactive Streamlit dashboards.
 
-- Processed and modeled 421,570 weekly retail sales records.
-- Designed dimensional data models for efficient analytical reporting.
-- Automated data transformation workflows using dbt.
-- Implemented Slowly Changing Dimensions (SCD Type 1 and Type 2) to manage historical changes.
-- Established data quality testing to improve analytical reliability.
-- Enabled sales trend analysis, store performance comparisons, and historical reporting.
-- Developed interactive analytical reports supporting retail business decisions.
+**Data Flow**
 
-**Technologies:** Snowflake, dbt, SQL, Python, Plotly, Dimensional Modeling, Data Warehousing.
+`Wistia REST APIs → AWS Lambda → Amazon S3 → AWS Glue / PySpark → Parquet → Amazon Athena → Streamlit`
+
+**Implementation & Validation**
+
+- Automated REST API ingestion with pagination and incremental extraction.
+- Implemented persistent watermark management and execution manifests.
+- Designed **two dimension tables, three fact tables, and seven analytical views**.
+- Validated **eight consecutive days of production ingestion and processing**.
+- Passed **40/40 production dataset count checks**.
+- Verified zero duplicate groups across evaluated business keys.
+- Achieved **100% statement and branch coverage** across two ingestion modules through **35 automated tests**.
+- Implemented continuous integration and controlled deployment workflows using GitHub Actions.
+- Integrated Amazon CloudWatch for execution monitoring and operational logging.
+- Developed seven interactive dashboard modules.
+
+**Business Value**
+
+- Enables consistent monitoring of video performance and audience engagement.
+- Supports audience segmentation and viewer behavior analysis.
+- Provides geographical and device-level engagement insights.
+- Reduces reliance on manual data extraction and reporting.
+- Supports evidence-based content and digital marketing decisions.
+
+**Technology Stack**
+
+`Python` `SQL` `PySpark` `REST APIs` `AWS Lambda` `Amazon EventBridge` `Amazon S3` `AWS Glue` `Amazon Athena` `CloudWatch` `Parquet` `Streamlit` `GitHub Actions`
+
+
+[GitHub Repository](https://github.com/melkamuteshome/wistia-video-analytics) |
+[Live Dashboard](https://wistia-video-analytics.streamlit.app)
+
+
+---
+
+### 3. Wikimedia Real-Time Data Pipeline
+
+**Business Challenge**
+
+Continuously generated event data requires timely ingestion, processing, and analysis. Periodic batch processing can delay visibility into emerging trends, user activities, and operational events.
+
+**Architecture & Design**
+
+An event-driven data pipeline integrates Wikimedia EventStreams, Apache Kafka, and PySpark Structured Streaming to process continuously generated events within a Databricks lakehouse environment.
+
+Apache Kafka decouples event ingestion from downstream processing, while Spark Structured Streaming supports distributed transformations. Delta Lake provides persistent storage, and Unity Catalog supports centralized data governance.
+
+The Medallion Architecture organizes data into three processing layers.
+
+- **Bronze:** Raw event ingestion and preservation.
+- **Silver:** Data cleaning, transformation, and standardization.
+- **Gold:** Aggregated datasets and analytical metrics.
+
+**Data Flow**
+
+`Wikimedia EventStreams → Apache Kafka → Spark Structured Streaming → Databricks → Delta Lake → Analytical Dashboards`
+
+**Implementation & Validation**
+
+- Implemented continuous event ingestion using Apache Kafka.
+- Developed distributed streaming transformations using PySpark Structured Streaming.
+- Processed **4,610 Silver-layer events** during the documented execution.
+- Implemented Bronze, Silver, and Gold data layers.
+- Integrated Delta Lake for persistent lakehouse storage.
+- Implemented centralized data governance using Unity Catalog.
+- Developed analytical datasets and interactive visualizations for event monitoring.
+
+**Business Value**
+
+- Enables timely visibility into event activity and emerging trends.
+- Supports analysis of event frequency and activity patterns.
+- Provides a reusable architectural approach for operational monitoring, clickstream analytics, and event-driven applications.
+
+**Technology Stack**
+
+`Python` `SQL` `Apache Kafka` `PySpark` `Spark Structured Streaming` `Databricks` `Delta Lake` `Unity Catalog` `Medallion Architecture`
+
+[GitHub Repository](https://github.com/melkamuteshome/wikimedia-realtime-data-pipeline)
+
+---
+
+### 4. Walmart Retail Data Engineering Pipeline
+
+**Business Challenge**
+
+Retail organizations generate large volumes of sales data across stores, departments, and reporting periods. Maintaining consistent performance metrics while preserving historical changes requires a centralized data warehouse and reliable transformation processes.
+
+**Architecture & Design**
+
+A cloud-based data warehouse built on Snowflake integrates retail sales data through modular dbt transformation workflows.
+
+Dimensional modeling organizes sales transactions and descriptive attributes into analytical fact and dimension tables, supporting consistent reporting across stores, departments, and time periods.
+
+Two historical data management strategies address different reporting requirements.
+
+- **SCD Type 1:** Maintains the latest dimension attributes by overwriting previous values.
+- **SCD Type 2:** Preserves historical versions of sales records through dbt snapshots, enabling change tracking and historical analysis.
+
+**Data Flow**
+
+`Retail Source Data → Snowflake → dbt Transformations → Dimensional Models → Analytical Queries → Plotly Reports`
+
+**Implementation & Validation**
+
+- Processed and modeled **421,570 weekly retail sales records**.
+- Developed modular SQL transformation workflows using dbt.
+- Designed fact and dimension tables for multidimensional sales analysis.
+- Implemented two SCD Type 1 dimensions and an SCD Type 2 fact model.
+- Configured dbt snapshots to preserve historical record changes.
+- Implemented data quality tests to validate analytical models.
+- Evaluated historical change tracking through controlled updates to sales records.
+- Developed interactive analytical reports using Python and Plotly.
+
+**Business Value**
+
+- Enables store-level and department-level performance comparisons.
+- Supports historical sales analysis and seasonal trend identification.
+- Preserves historical changes for traceability and reporting.
+- Provides consistent sales metrics for operational planning and performance evaluation.
+
+**Technology Stack**
+
+`Snowflake` `dbt` `SQL` `Python` `Plotly` `Dimensional Modeling` `Data Warehousing` `SCD Type 1` `SCD Type 2`
 
 [GitHub Repository](https://github.com/melkamuteshome/walmart-retail-data-engineering-pipeline)
 
 ---
 
-### 3. Restaurant Business Insights Data Pipeline
+### 5. Restaurant Business Insights Data Pipeline
 
-**Business Problem**
+**Business Challenge**
 
-Restaurant businesses need to understand customer purchasing behavior, customer retention, sales performance, promotional effectiveness, and location profitability. Transactional systems alone provide limited visibility into these business opportunities.
+Restaurant businesses require consistent visibility into customer purchasing behavior, revenue trends, customer retention, promotional effectiveness, and location performance. Transactional databases capture operational activities but require additional transformation and analytical modeling to support strategic business decisions.
 
-**Engineering Solution**
+**Architecture & Design**
 
-Designed and implemented an end-to-end AWS analytics platform that transforms transactional restaurant data into actionable customer intelligence and business performance insights.
+An AWS-based analytics platform transforms transactional restaurant data from SQL Server hosted on Amazon RDS into structured analytical datasets.
 
-**Key Achievements and Business Value**
+AWS Glue and PySpark perform distributed data transformations, while Amazon S3 provides analytical storage and Amazon Athena enables serverless SQL queries. Streamlit delivers interactive dashboards for business performance monitoring and customer analytics.
 
-- Processed over 131,000 customer orders.
-- Generated eight business-ready analytical datasets.
-- Produced over 10.8 million customer daily snapshot records.
-- Implemented Customer Lifetime Value (CLV), RFM segmentation, and customer churn analysis.
-- Enabled evaluation of discount effectiveness and customer loyalty programs.
-- Supported sales forecasting insights through historical trends and seasonality analysis.
-- Developed interactive dashboards for sales, customer behavior, location performance, and marketing effectiveness.
+Customer-level daily snapshots preserve historical purchasing behavior, enabling longitudinal analysis of customer engagement, spending patterns, and retention.
 
-**Technologies:** Python, SQL, Amazon RDS, SQL Server, AWS Glue, PySpark, Amazon S3, Amazon Athena, Streamlit.
+**Data Flow**
+
+`SQL Server / Amazon RDS → AWS Glue / PySpark → Amazon S3 → Amazon Athena → Streamlit`
+
+**Implementation & Validation**
+
+- Processed over **131,000 customer orders**.
+- Generated **10,835,964 customer daily snapshot records**.
+- Developed **eight analytical datasets** supporting customer and business performance analysis.
+- Performed customer segmentation and churn analysis across **20,174 identified customers**.
+- Implemented Recency, Frequency, and Monetary (RFM) analysis.
+- Developed analytical models for Customer Lifetime Value (CLV), sales seasonality, and promotional effectiveness.
+- Reconciled source transaction revenue with dashboard revenue, accounting for approximately **$1.78 million in total sales**.
+- Validated revenue and order counts across source and reporting layers.
+
+**Business Value**
+
+- Identifies high-value customers and customers at risk of churn.
+- Supports customer retention and targeted marketing strategies.
+- Enables evaluation of discount effectiveness and loyalty programs.
+- Provides visibility into sales trends and seasonal demand patterns.
+- Supports performance comparisons across restaurant locations.
+- Improves confidence in financial reporting through revenue reconciliation.
+
+**Technology Stack**
+
+`Python` `SQL` `PySpark` `SQL Server` `Amazon RDS` `AWS Glue` `Amazon S3` `Amazon Athena` `Streamlit`
 
 [GitHub Repository](https://github.com/melkamuteshome/Restaurant-Business-insights-data-pipeline)
 
 ---
 
-### 4. Wikimedia Real-Time Data Pipeline
 
-**Business Problem**
+## Data Architecture & Engineering Practices
 
-Organizations increasingly generate continuous streams of data that require timely processing and analysis. Traditional batch-processing systems can introduce delays, limiting visibility into rapidly changing events and operational activities.
-
-**Engineering Solution**
-
-Developed a real-time data engineering pipeline using Apache Kafka, PySpark Structured Streaming, and Databricks to ingest, process, and organize continuous Wikimedia event streams.
-
-**Key Achievements and Business Value**
-
-- Implemented real-time event ingestion using Apache Kafka.
-- Developed distributed stream-processing workflows using PySpark Structured Streaming.
-- Implemented Medallion Architecture to progressively transform raw events into analytical datasets.
-- Leveraged Delta Lake for reliable lakehouse data management.
-- Implemented data governance using Unity Catalog.
-- Enabled timely access to continuously generated event data.
-- Demonstrated an architecture applicable to real-time monitoring, operational intelligence, and event-driven analytics.
-
-**Technologies:** Apache Kafka, Python, PySpark Structured Streaming, Databricks, Delta Lake, Unity Catalog, Medallion Architecture.
-
----
-
-### 5. Wistia Video Analytics Data Pipeline
-
-**Business Problem**
-
-Marketing teams and content creators need reliable insights into video performance, audience engagement, viewer behavior, and content effectiveness. Analytics distributed across multiple API endpoints make manual reporting time-consuming and difficult to maintain.
-
-**Engineering Solution**
-
-Designed, developed, and deployed an automated, serverless AWS data engineering platform that integrates Wistia REST APIs, incremental ingestion, distributed ETL processing, dimensional modeling, and interactive business intelligence.
-
-**Key Achievements and Business Value**
-
-- Automated REST API extraction with pagination, incremental loading, and persistent watermark management.
-- Implemented serverless ingestion and scheduled processing using AWS Lambda and EventBridge.
-- Developed distributed ETL workflows using AWS Glue and PySpark.
-- Designed two dimension tables, three fact tables, and seven Athena analytical views.
-- Validated eight consecutive days of production ingestion and processing.
-- Successfully completed 40/40 production dataset checks with zero duplicate groups for evaluated keys.
-- Achieved 100% statement and branch coverage for ingestion modules through 35 automated tests.
-- Implemented automated CI and controlled deployment workflows using GitHub Actions.
-- Deployed seven interactive Streamlit dashboard modules supporting video performance, audience segmentation, geographical analysis, device usage, and engagement analysis.
-
-**Technologies:** Python, PySpark, SQL, REST API, AWS Lambda, Amazon EventBridge, Amazon S3, AWS Glue, Amazon Athena, CloudWatch, Parquet, Streamlit, GitHub Actions.
-
-[GitHub Repository](https://github.com/melkamuteshome/wistia-video-analytics) | [Live Dashboard](https://wistia-video-analytics.streamlit.app)
-
----
-
-## Engineering Capabilities Demonstrated
-
-| Engineering Capability | Technologies and Methodologies |
+| Engineering Area | Technologies & Practices |
 |---|---|
-| Cloud Data Engineering | AWS, Snowflake, Databricks |
-| Batch Data Processing | Python, PySpark, AWS Glue, dbt |
-| Real-Time Data Processing | Apache Kafka, Spark Structured Streaming |
-| API Integration | REST APIs, Pagination, Incremental Extraction |
-| Data Warehousing | Snowflake, Amazon Redshift, Dimensional Modeling |
-| Data Lake and Lakehouse | Amazon S3, Delta Lake, Apache Parquet |
-| Data Architecture | Medallion Architecture, Star Schema, SCD Type 1 and Type 2 |
-| Workflow Automation | AWS Lambda, Amazon EventBridge |
-| Data Quality | Automated Testing, Reconciliation, Duplicate Detection |
-| DevOps and CI/CD | Git, GitHub Actions, Automated Quality Gates |
-| Data Governance | Unity Catalog, AWS IAM |
-| Monitoring and Observability | Amazon CloudWatch, Operational Logging |
-| Business Intelligence | SQL, Streamlit, Plotly, KPI Development |
+| **Programming Languages** | Python, SQL |
+| **Cloud Data Platforms** | AWS, Snowflake, Databricks |
+| **Data Architecture** | Data Warehousing, Data Lakes, Lakehouse Architecture, Medallion Architecture |
+| **Data Modeling** | Dimensional Modeling, Star Schema, Fact and Dimension Tables, SCD Type 1 & Type 2 |
+| **Data Integration** | ETL/ELT, REST APIs, Pagination, Incremental Ingestion, Watermarking |
+| **Distributed Processing** | Apache Spark, PySpark, AWS Glue |
+| **Real-Time Streaming** | Apache Kafka, Spark Structured Streaming, Event-Driven Architecture |
+| **Data Storage** | Amazon S3, Delta Lake, Apache Parquet |
+| **Databases & Warehousing** | SQL Server, Amazon RDS, Amazon Redshift, Snowflake |
+| **Analytics Engineering** | dbt, SQL Transformations, Snapshots, Analytical Views |
+| **Serverless Computing** | AWS Lambda, Amazon Athena |
+| **Workflow Automation** | Amazon EventBridge, Scheduled Data Pipelines |
+| **Data Quality & Reliability** | Data Profiling, Schema Validation, Business Rule Validation, Deduplication, Reconciliation |
+| **Software Engineering** | Modular Programming, Automated Testing, Version Control, Code Coverage |
+| **DevOps & CI/CD** | Git, GitHub Actions, Automated Quality Gates, Deployment Workflows |
+| **Monitoring & Observability** | Amazon CloudWatch, Execution Logs, Ingestion Manifests |
+| **Data Governance & Security** | Unity Catalog, AWS IAM, Access Management |
+| **Business Intelligence** | Streamlit, Plotly, Interactive Dashboards, KPI Development |
+| **Business Analytics** | Customer Segmentation, Churn Analysis, Revenue Analysis, Workforce Analytics, Trend Analysis |
 
-## Business Domains
+---
 
-- Healthcare Analytics and Workforce Planning
-- Retail Sales and Performance Analytics
-- Customer Intelligence and Marketing Analytics
-- Real-Time Event Processing and Operational Intelligence
-- Digital Media and Audience Engagement Analytics
+## Engineering Design Considerations
 
-My engineering approach combines cloud computing, software engineering, data analytics, and systems engineering to transform complex data into reliable, scalable, and business-ready solutions.
+Architectural decisions across these projects reflect business requirements, data characteristics, processing frequency, operational reliability, and infrastructure costs.
+
+| Design Consideration | Engineering Decision | Project Application |
+|---|---|---|
+| **Scalability** | Distributed data transformations using Spark and AWS Glue | Healthcare, Restaurant |
+| **Processing Latency** | Event-driven ingestion and continuous stream processing | Wikimedia |
+| **Incremental Processing** | Persistent watermarks and overlapping extraction windows | Wistia |
+| **Historical Tracking** | SCD Type 1 and Type 2 change management using dbt | Walmart |
+| **Data Integrity** | Source-to-target reconciliation and business rule validation | Healthcare, Restaurant |
+| **Fault Recovery** | Execution manifests, persistent state, and deduplication | Wistia |
+| **Cost Optimization** | Serverless processing and validated analytical snapshots | Healthcare, Wistia |
+| **Maintainability** | Modular transformations, version control, and automated testing | Walmart, Wistia |
+| **Data Governance** | Centralized metadata management and access controls | Wikimedia |
+| **Observability** | Execution logging, monitoring, and ingestion validation | Wistia |
+
+---
+## Engineering & Industry Focus
+
+Data engineering is the primary focus of this portfolio, encompassing the architecture, development, deployment, and maintenance of cloud-based data platforms, distributed data pipelines, and enterprise analytics solutions.
+
+Engineering priorities include scalable infrastructure, reliable data processing, automated workflows, data quality, observability, and cost-efficient system design.
+
+Integration with data science, artificial intelligence, and industrial systems engineering extends these platforms into predictive analytics, intelligent automation, and operational optimization.
+
+### Core Engineering Areas
+
+- Cloud Data Engineering and Enterprise Data Platforms
+- ETL/ELT Pipeline Design and Development
+- Distributed Data Processing and Big Data Technologies
+- Data Warehousing and Lakehouse Architecture
+- Real-Time Streaming and Event-Driven Systems
+- Data Modeling and Analytics Engineering
+- Data Quality, Governance, and Observability
+- Workflow Orchestration and Automation
+- Data Infrastructure and CI/CD
+- Business Intelligence and Decision Support
+
